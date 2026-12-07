@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TIDEWICK — Light the Lamp Before the Tide Turns</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="scene" width="1280" height="720" aria-label="Tidewick: a point and click game. You are Wren, keeper of the Tidewick lighthouse."></canvas>
+  <div id="hotspots"></div>
+  <div id="cursor-label" aria-hidden="true"></div>
+
+  <header id="topbar">
+    <div id="game-title">TIDEWICK</div>
+    <div id="scene-title">The Pier — low tide</div>
+    <div id="tide-gauge" role="status" aria-label="Tide gauge">
+      <span id="tide-text">Tide returns in 12 moves</span>
+      <div id="tide-track"><div id="tide-fill"></div></div>
+    </div>
+    <div id="verbs" role="group" aria-label="Verb">
+      <button type="button" class="verb-button" data-verb="LOOK">LOOK <span class="verb-key">1</span></button>
+      <button type="button" class="verb-button" data-verb="TALK">TALK <span class="verb-key">2</span></button>
+      <button type="button" class="verb-button verb-active" data-verb="USE">USE <span class="verb-key">3</span></button>
+    </div>
+  </header>
+
+  <div id="objective" role="status"></div>
+  <div id="verb-line" role="status"></div>
+
+  <button type="button" id="nav-left" aria-label="Go to the previous scene">&#8249;</button>
+  <button type="button" id="nav-right" aria-label="Go to the next scene">&#8250;</button>
+
+  <div id="dialogue">
+    <div id="speaker">Wren</div>
+    <div id="dialogue-line"></div>
+  </div>
+
+  <div id="inventory" aria-label="Inventory"></div>
+
+  <div id="win-banner" class="banner" role="status">
+    <div class="banner-title">THE LAMP IS LIT</div>
+    <div class="banner-sub">Light pours over Tidewick — ships will see her for twenty miles.</div>
+    <div id="win-stats"></div>
+    <button type="button" id="restart-button">Play again</button>
+  </div>
+  <div id="lose-banner" class="banner" role="status">
+    <div class="banner-title">THE TIDE CAME IN</div>
+    <div class="banner-sub">The sea took the pier before the lamp was lit. Low tide comes again — try faster.</div>
+    <button type="button" onclick="window.__tidewick.restart()">Try again</button>
+  </div>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
